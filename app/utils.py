@@ -1,3 +1,5 @@
+''' All app utils '''
+
 #!/usr/bin/env python3
 import random
 import re
@@ -281,6 +283,7 @@ def check_access_key(key: str) -> tuple[bool, str, dict]:
                 "Authorization": f"Token {key}",
                 "Content-Type": "application/json",
             },
+            timeout=30,
         ).json()
 
         success = resp_json.get("success", False)
@@ -298,6 +301,7 @@ def check_access_key(key: str) -> tuple[bool, str, dict]:
                 "Authorization": f"Token {key}",
                 "Content-Type": "application/json",
             },
+            timeout=30,
         ).json()
         user["team_name"] = resp_json.get("data", {}).get("name", "")
 
@@ -307,6 +311,7 @@ def check_access_key(key: str) -> tuple[bool, str, dict]:
                 "Authorization": f"Token {key}",
                 "Content-Type": "application/json",
             },
+            timeout=30,
         ).json()
         user["is_admin"] = resp_json.get("success", False)
         return True, "", user

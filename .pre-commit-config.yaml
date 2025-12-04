@@ -1,0 +1,16 @@
+# See https://pre-commit.com for more information
+# See https://pre-commit.com/hooks.html for more hooks
+repos:
+-   repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+    -   id: trailing-whitespace
+    -   id: end-of-file-fixer
+    -   id: check-yaml
+    -   id: check-added-large-files
+-  repo: https://github.com/pylint-dev/pylint
+   rev: v4.0.2
+   hooks:
+   - id: pylint
+     args: ['--disable', 'R1705,C0301,W0511,R0903,W0718,R0911']
+     language: system

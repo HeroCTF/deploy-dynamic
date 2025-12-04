@@ -1,3 +1,5 @@
+''' Base flask '''
+
 import logging
 from os import getenv
 from secrets import token_hex
@@ -8,6 +10,7 @@ from app.database import db
 
 
 def create_app():
+    ''' Base flask app '''
     app = Flask(__name__)
 
     app.secret_key = token_hex()

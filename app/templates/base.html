@@ -27,7 +27,7 @@
 		</nav>
 		{% endif %}
 		{% endblock %}
-		
+
 		{% block modal %}
 		{% if session and session.get("verified") %}
 		<!-- Info Modal -->
@@ -56,7 +56,7 @@
 			{% block main %}
 			{% endblock %}
 		</main>
-		
+
 		{% block scripts %}
 		{% if session and session.get("verified") %}
 		<script>

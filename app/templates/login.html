@@ -12,7 +12,7 @@
 <div class="row center">
 	<div class="terminal" style="max-width: 600px;">
 		<h2 style="margin-top: 0; text-align: center;">Login</h2>
-		
+
 		{% if error %}
 			<div class="flash-message red" style="margin-bottom: 1em;">
 				<p style="margin: 0;">Error: {{ message }}</p>
@@ -24,20 +24,20 @@
 				<span class="green_prefix size_up">$</span>
 				<label for="access_key">CTFd Access Token</label>
 			</div>
-			
+
 			<div class="form-group">
 				<span class="green_prefix">&nbsp;&gt;</span>
-				<input 
-					placeholder="Enter your access token" 
-					type="text" 
-					name="access_key" 
+				<input
+					placeholder="Enter your access token"
+					type="text"
+					name="access_key"
 					id="access_key"
 					required
 					autocomplete="off"
 					autofocus
 				>
 			</div>
-			
+
 			<div class="form-group" style="margin-top: 1.5em; justify-content: center;">
 				<button type="submit" style="width: 100%; max-width: 300px;">Login</button>
 			</div>
