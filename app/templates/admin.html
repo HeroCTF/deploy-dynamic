@@ -11,20 +11,20 @@
 <div class="row center full_width">
 	<div class="terminal full_width" style="overflow-x: auto;">
 		<h2 style="margin-top: 0; text-align: center;">All Instances</h2>
-		
+
 		<div style="margin-bottom: 1em; display: flex; gap: 1em; align-items: center; flex-wrap: wrap;">
 			<div style="display: flex; align-items: center; gap: 0.5em; width: 38%; min-width: 350px;">
 				<div class="form-group" style="margin-bottom: 0; flex: 1; min-width: 0; width: 100%;">
-					<input 
-						type="text" 
-						id="search-input" 
+					<input
+						type="text"
+						id="search-input"
 						placeholder="Search by team, username, image, or instance name..."
 						style="flex: 1; min-width: 0; width: 100%;"
 					>
 				</div>
-				<button 
-					type="button" 
-					id="clear-search" 
+				<button
+					type="button"
+					id="clear-search"
 					class="clear-search-btn"
 					style="display: none; flex-shrink: 0;"
 					title="Clear search"
@@ -38,7 +38,7 @@
 				</button>
 			</div>
 		</div>
-		
+
 		<table class="full_width">
 			<thead>
 				<tr>
@@ -117,7 +117,7 @@
 		// Search functionality
 		const searchInput = document.getElementById('search-input');
 		const clearSearchBtn = document.getElementById('clear-search');
-		
+
 		function updateClearButton() {
 			if (clearSearchBtn && searchInput) {
 				if (searchInput.value && searchInput.value.trim() !== '') {
@@ -129,7 +129,7 @@
 				}
 			}
 		}
-		
+
 		if (searchInput) {
 			searchInput.addEventListener('input', function(e) {
 				const query = e.target.value.toLowerCase().trim();
@@ -220,17 +220,17 @@
 
 	function filterAndRender(query) {
 		let filtered = allContainers;
-		
+
 		if (query) {
 			filtered = allContainers.filter(container => {
 				const team = (container.team || '').toLowerCase();
 				const username = (container.username || '').toLowerCase();
 				const image = (container.image || '').toLowerCase();
 				const instanceName = (container.instance_name || '').toLowerCase();
-				
-				return team.includes(query) || 
-				       username.includes(query) || 
-				       image.includes(query) || 
+
+				return team.includes(query) ||
+				       username.includes(query) ||
+				       image.includes(query) ||
 				       instanceName.includes(query);
 			});
 		}
@@ -267,7 +267,7 @@
 		// Get current search query
 		const searchInput = document.getElementById('search-input');
 		const query = searchInput ? searchInput.value.toLowerCase().trim() : '';
-		
+
 		// Filter and sort
 		let filtered = allContainers;
 		if (query) {
@@ -276,10 +276,10 @@
 				const username = (container.username || '').toLowerCase();
 				const image = (container.image || '').toLowerCase();
 				const instanceName = (container.instance_name || '').toLowerCase();
-				
-				return team.includes(query) || 
-				       username.includes(query) || 
-				       image.includes(query) || 
+
+				return team.includes(query) ||
+				       username.includes(query) ||
+				       image.includes(query) ||
 				       instanceName.includes(query);
 			});
 		}
@@ -361,17 +361,17 @@
 
 			titleEl.textContent = title;
 			messageEl.textContent = message;
-			
+
 			// Remove previous styling classes
 			modalContent.classList.remove('alert-success', 'alert-error');
-			
+
 			// Add appropriate styling based on title
 			if (title === 'Success') {
 				modalContent.classList.add('alert-success');
 			} else if (title === 'Error') {
 				modalContent.classList.add('alert-error');
 			}
-			
+
 			modal.classList.add('show');
 
 			const close = () => {

@@ -1,3 +1,5 @@
+''' Configuration '''
+
 #!/usr/bin/env python3
 from json import load
 from os import getenv
@@ -7,7 +9,7 @@ from docker import DockerClient
 DEBUG = getenv("DEBUG", "").strip().upper() in ["1", "TRUE"]
 ADMIN_ONLY = getenv("ADMIN_ONLY", "").strip().upper() in ["1", "TRUE"]
 
-with open("config.json", "r") as config_file:
+with open("config.json", "r", encoding="utf-8") as config_file:
     config = load(config_file)
 
     WEBSITE_TITLE = config["website_title"]

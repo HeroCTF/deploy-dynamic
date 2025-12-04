@@ -1,9 +1,12 @@
+''' App authentication '''
+
 from functools import wraps
 
 from flask import redirect, session, url_for
 
 
 def login_required(f):
+    ''' Login check '''
     @wraps(f)
     def wrap(*args, **kwargs):
         if session and session["verified"]:
@@ -15,6 +18,7 @@ def login_required(f):
 
 
 def admin_required(f):
+    ''' Admin check '''
     @wraps(f)
     def wrap(*args, **kwargs):
         if session and session["admin"]:

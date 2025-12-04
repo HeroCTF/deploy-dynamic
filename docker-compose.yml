@@ -33,6 +33,6 @@ services:
     volumes:
       - ./data/:/var/lib/postgresql/
     environment:
-      POSTGRES_USER: ${POSTGRES_USER:?Please provide a PostgreSQL username} 
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Please provide a PostgreSQL password.}  
+      POSTGRES_USER: ${POSTGRES_USER:?Please provide a PostgreSQL username}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Please provide a PostgreSQL password.}
       POSTGRES_DB: ${POSTGRES_DB:?Please provide a PostgreSQL database name.}

@@ -10,7 +10,7 @@
 <div class="row center">
 	<div class="terminal">
 		<h2 style="margin-top: 0; text-align: center;">Deploy New Instance</h2>
-		
+
 		{% with messages = get_flashed_messages(with_categories=true) %}
 			{% if messages %}
 				{% for color, message in messages %}
@@ -26,7 +26,7 @@
 				<span class="green_prefix size_up">$</span>
 				<label for="challenge_name">Challenge to run:</label>
 			</div>
-			
+
 			<div class="form-group">
 				<span class="green_prefix">&nbsp;&gt;</span>
 				<select name="challenge_name" id="challenge_name" required>
@@ -36,13 +36,13 @@
 					{% endfor %}
 				</select>
 			</div>
-			
+
 			{% if config['ENABLE_RECAPTCHA'] %}
 				<div class="form-group" style="margin: 1.5em 0;">
 					{{ recaptcha }}
 				</div>
 			{% endif %}
-			
+
 			<div class="form-row" style="margin-top: 1.5em;">
 				<span class="green_prefix size_up">$</span>
 				<div class="green_prefix typing width_90 pointer" onclick="document.getElementById('submit').click()" style="flex: 1;">Run instance</div>
@@ -56,7 +56,7 @@
 <div class="row center" style="margin-top: 2em;">
 	<div class="terminal" style="width: 90%; max-width: 1200px;">
 		<h3 style="margin-top: 0; text-align: center;">Instances of your team <span class="green_prefix">{{ session['team_name'] }}</span>:</h3>
-		
+
 		{% for key, challenge in challenges_info.items() %}
 			<div class="instance-card">
 				{% for container in challenge %}
@@ -265,17 +265,17 @@
 
 			titleEl.textContent = title;
 			messageEl.textContent = message;
-			
+
 			// Remove previous styling classes
 			modalContent.classList.remove('alert-success', 'alert-error');
-			
+
 			// Add appropriate styling based on title
 			if (title === 'Success') {
 				modalContent.classList.add('alert-success');
 			} else if (title === 'Error') {
 				modalContent.classList.add('alert-error');
 			}
-			
+
 			modal.classList.add('show');
 
 			const close = () => {
@@ -307,7 +307,7 @@
 		button.addEventListener('click', async function(e) {
 			e.preventDefault();
 			const validation = await customConfirm('Are you sure you want to remove your instance?', 'Remove Instance');
-			
+
 			if (validation) {
 				fetch('{{ url_for("remove_me") }}')
 					.then((resp) => resp.json())
@@ -333,14 +333,14 @@
 		if (!timeStr || timeStr.includes('shortly') || timeStr.includes('deleted')) {
 			return null; // Invalid or expired
 		}
-		
+
 		const match = timeStr.match(/(\d+)m(\d+)s/);
 		if (match) {
 			const minutes = parseInt(match[1], 10);
 			const seconds = parseInt(match[2], 10);
 			return minutes * 60 + seconds;
 		}
-		
+
 		return null;
 	}
 
@@ -348,7 +348,7 @@
 		if (totalSeconds <= 0) {
 			return 'This instance will be deleted shortly...';
 		}
-		
+
 		const minutes = Math.floor(totalSeconds / 60);
 		const seconds = totalSeconds % 60;
 		return `${minutes.toString().padStart(2, '0')}m${seconds.toString().padStart(2, '0')}s`;
@@ -358,7 +358,7 @@
 		document.querySelectorAll('.time-remaining').forEach(element => {
 			const initialTime = element.getAttribute('data-initial-time');
 			if (!initialTime) return;
-			
+
 			const initialSeconds = parseTimeRemaining(initialTime);
 			if (initialSeconds === null) {
 				// Already expired or invalid
@@ -367,17 +367,17 @@
 				}
 				return;
 			}
-			
+
 			// Calculate elapsed time since page load
 			const now = Date.now();
 			if (!element.dataset.startTime) {
 				element.dataset.startTime = now.toString();
 			}
-			
+
 			const startTime = parseInt(element.dataset.startTime, 10);
 			const elapsedSeconds = Math.floor((now - startTime) / 1000);
 			const remainingSeconds = Math.max(0, initialSeconds - elapsedSeconds);
-			
+
 			element.textContent = formatTimeRemaining(remainingSeconds);
 		});
 	}

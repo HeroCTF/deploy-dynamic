@@ -2,7 +2,7 @@
 
 ## Features
 
-- Multi containers 
+- Multi containers
 - Multi exposed ports
 - Each challenge are in a separate network
 - Relation between containers using `hostname`
@@ -50,7 +50,7 @@ export DEBUG=1
 sudo -E python3 run.py
 ```
 
-> You can utilize the `ADMIN_ONLY` flag to restrict login to administrators only. It's useful for testing your challenges before the beginning of the CTF. 
+> You can utilize the `ADMIN_ONLY` flag to restrict login to administrators only. It's useful for testing your challenges before the beginning of the CTF.
 
 ## Deployment
 
@@ -100,7 +100,6 @@ All the slaves must build all docker images present in the `config.json` file (i
 
 ## Todo
 
-- pylint
 - add more docs about `config.json` format
 - Extend instance feature
 - Display connection string (ex: ssh -p ..., http://host:port, nc host port, ...)
